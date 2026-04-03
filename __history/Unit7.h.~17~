@@ -1,0 +1,76 @@
+//---------------------------------------------------------------------------
+
+#ifndef Unit7H
+#define Unit7H
+#endif
+//---------------------------------------------------------------------------
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <vector>
+#include <string>
+#include <map>
+
+using namespace std;
+
+class Pilkarz {
+public:
+    int id;
+    string imie;
+    string nazwisko;
+    string pozycja;
+	int bramki;
+	int punkty;
+	int topWystapienia;
+
+    Pilkarz();
+
+    void stworz(int identyfikator, string p);
+    void dodajBramke();
+	void czysteKonto();
+};
+
+class Druzyna {
+public:
+    string nazwa;
+    Pilkarz pilkarze[11];
+    int bramki_zdobyte;
+	int bramki_stracone;
+    int punkty;
+	int miejsce;
+
+	Druzyna();
+
+	void stworzPilkarzy();
+	void resetuj();
+};
+
+class Mecz {
+public:
+	static int losujBramki();
+    static void rozegraj(Druzyna &gospodarz, Druzyna &gosc);
+	static void gospodarzeStrzelaja(Druzyna &d, int ile);
+	static void gospodarzeTraca(Druzyna &d, int ile);
+	static void gospodarzeWygrywaja(Druzyna &d);
+    static void gospodarzeRemis(Druzyna &d);
+	static void dodajPunktyObronne(Druzyna &d);
+};
+
+class Sezon {
+public:
+	Druzyna druzyny[24];
+	int numer;
+	vector<string> wyniki_meczow;
+    map<int, Pilkarz> wszyscyPilkarze;
+	map<string, Druzyna> wszystkieDruzyny;
+
+	Sezon();
+
+    void przygotuj();
+	void symuluj();
+	vector<string> getTopZawodnicy();
+	vector<string> getTabela();
+
+};
+vector<string> getTopZawodnicyZ5Sezonow(vector<Sezon>& sezony)
+
